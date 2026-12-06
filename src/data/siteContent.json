@@ -1,0 +1,170 @@
+{
+  "brand": {
+    "name": "Gera’s Avive Towers",
+    "tagline": "India's 1st WellnessCentric Homes™",
+    "officialBadge": "Official Project Website",
+    "theme": "Own The Blue",
+    "locationShort": "East Kharadi, Pune",
+    "logoLight": "/images/official/logo.webp",
+    "logoDark": "/images/official/logo-b.webp",
+    "qrImage": "/images/official/qr.webp",
+    "copyright": "Copyright © Gera 2026. All rights reserved."
+  },
+  "rera": {
+    "number": "PR1261012500289",
+    "url": "https://maharera.mahaonline.gov.in",
+    "address": "*Sector R 22 of Gat No. 124 others in village Manjari Khurd & Gat No. 1255/14 and others in village Wagholi at MANJARI KH, Haveli, Pune 411014 | *T&C Apply.",
+    "disclaimer": "The content presented on this website is solely for informational purposes and does not constitute a service offer. Prices mentioned here are subject to change without prior notification, and the availability of the listed properties is not assured. Images showcased are illustrative and may not precisely represent the actual properties."
+  },
+  "navigation": [
+    { "id": "secoverview", "label": "Overview", "href": "#secoverview" },
+    { "id": "master-layout", "label": "Masterplan", "href": "#master-layout" },
+    { "id": "Configuration", "label": "Unit Plans", "href": "#Configuration" },
+    { "id": "secamenities", "label": "Amenities", "href": "#secamenities" },
+    { "id": "secgallery", "label": "Gallery", "href": "#secgallery" },
+    { "id": "seclocation", "label": "Location", "href": "#seclocation" },
+    { "id": "about", "label": "About Us", "href": "#about" },
+    { "id": "seccontactus", "label": "Contact Us", "href": "#seccontactus" }
+  ],
+  "hero": {
+    "kicker": "India's 1st WellnessCentric Homes™",
+    "headlinePrefix": "FROM THE LIVING ROOM TO YOUR",
+    "headlineAccent": "PRIVATE POOL.",
+    "sublines": [
+      "3, 3.5 & 4.5 BHK Private Pool Apartments",
+      "3 BHK Sundeck Apartments"
+    ],
+    "priceBand": "from ₹1.36 Cr. to ₹3.01 Cr.",
+    "priceNote": "(All Incl.)*",
+    "image": "/images/hero-plunge-pool.jpg",
+    "metrics": [
+      { "label": "Township Scale", "value": 1.7, "suffix": "M+ Sq.Ft.", "decimals": 1 },
+      { "label": "Wellness Amenities", "value": 18, "suffix": "+ Curated", "decimals": 0 },
+      { "label": "Residences", "value": 3, "suffix": "–4.5 BHK", "decimals": 0 }
+    ]
+  },
+  "overview": {
+    "kicker": "Welcome to Gera’s Avive Towers",
+    "heading": "3, 3.5 & 4.5 Bed Residences in East Kharadi",
+    "lead": "Upcoming Iconic Towers in East Kharadi",
+    "formTitle": "Gera’s Avive Towers – WellnessCentric Homes™",
+    "highlights": [
+      "Part of a Sustainable Integrated Township",
+      "Spread across a grand 1.7 million sq. ft. development",
+      "Luxury 3, 3.5 & 4.5 BHK Residences",
+      "Private Plunge Pools for an elevated lifestyle",
+      "Curated for Wellness, Exclusivity & Modern Living",
+      "Premium amenities like Yoga Spa, Co-branded Gym, Mini Theatre & Library",
+      "Where Luxury meets Nature & Future-Ready Living"
+    ]
+  },
+  "unitPlans": [
+    {
+      "id": "3bhk-pool",
+      "title": "3 BHK WITH PRIVATE PLUNGE POOL",
+      "area": "1,369 sq.ft.",
+      "category": "plunge-pool",
+      "bedrooms": "3 Bed + Private Plunge Pool",
+      "highlight": "Living-to-Pool Deck",
+      "hasPlungePool": true
+    },
+    {
+      "id": "3.5bhk-pool",
+      "title": "3.5 BHK WITH PRIVATE PLUNGE POOL",
+      "area": "1,677 sq.ft.",
+      "category": "plunge-pool",
+      "bedrooms": "3.5 Bed + Study + Private Plunge Pool",
+      "highlight": "Corner Panorama Suite",
+      "hasPlungePool": true
+    },
+    {
+      "id": "4.5bhk-pool",
+      "title": "4.5 BHK WITH PRIVATE PLUNGE POOL",
+      "area": "2,223 sq.ft.",
+      "category": "plunge-pool",
+      "bedrooms": "4.5 Bed + Lounge + Private Plunge Pool",
+      "highlight": "Sky Villa Sanctuary",
+      "hasPlungePool": true
+    },
+    {
+      "id": "3bhk-grand",
+      "title": "3 BHK Grand with Sundeck",
+      "area": "1062 sq.ft.",
+      "category": "sundeck",
+      "bedrooms": "3 Bed + Expansive Sundeck",
+      "highlight": "East-Facing Sunlight",
+      "hasPlungePool": false
+    },
+    {
+      "id": "3bhk-royal",
+      "title": "3 BHK Royal with Sundeck",
+      "area": "1264 sq.ft.",
+      "category": "sundeck",
+      "bedrooms": "3 Bed + Dual Sundeck",
+      "highlight": "Cross-Ventilated Layout",
+      "hasPlungePool": false
+    }
+  ],
+  "configurations": [
+    { "type": "3BHK Grand", "area": "1062 Sq.Ft.", "unitId": "3bhk-grand" },
+    { "type": "3BHK Royal", "area": "1264 Sq.Ft.", "unitId": "3bhk-royal" },
+    { "type": "3BHK Plunge Pool", "area": "1369 Sq.Ft.", "unitId": "3bhk-pool" },
+    { "type": "3.5BHK Plunge Pool", "area": "1677 Sq.Ft.", "unitId": "3.5bhk-pool" },
+    { "type": "4.5BHK Plunge Pool", "area": "2223 Sq.Ft.", "unitId": "4.5bhk-pool" }
+  ],
+  "amenities": [
+    { "id": 1, "name": "Yoga & Meditation Area", "category": "Mindfulness", "iconKey": "yoga" },
+    { "id": 2, "name": "Spa", "category": "Recovery", "iconKey": "spa" },
+    { "id": 3, "name": "Gym", "category": "Fitness", "iconKey": "gym" },
+    { "id": 4, "name": "Nutrition Café", "category": "Nourishment", "iconKey": "cafe" },
+    { "id": 5, "name": "Community Garden with Organic Farming", "category": "Nature", "iconKey": "garden" },
+    { "id": 6, "name": "Jogging Track", "category": "Fitness", "iconKey": "jogging" },
+    { "id": 7, "name": "Pilates", "category": "Mindfulness", "iconKey": "pilates" },
+    { "id": 8, "name": "Half Olympic Size Pool", "category": "Aquatics", "iconKey": "pool" },
+    { "id": 9, "name": "Zumba", "category": "Fitness", "iconKey": "zumba" },
+    { "id": 10, "name": "Mini Theatre", "category": "Leisure", "iconKey": "theatre" },
+    { "id": 11, "name": "Multipurpose Flexispace", "category": "Community", "iconKey": "flexispace" },
+    { "id": 12, "name": "Library", "category": "Quietude", "iconKey": "library" },
+    { "id": 13, "name": "Badminton", "category": "Sports", "iconKey": "badminton" },
+    { "id": 14, "name": "Squash", "category": "Sports", "iconKey": "squash" },
+    { "id": 15, "name": "Pickleball", "category": "Sports", "iconKey": "pickleball" },
+    { "id": 16, "name": "Kids Play Area", "category": "Family", "iconKey": "kids" },
+    { "id": 17, "name": "Pet Park", "category": "Nature", "iconKey": "pet" },
+    { "id": 18, "name": "Creche", "category": "Family", "iconKey": "creche" }
+  ],
+  "galleryVideos": [
+    {
+      "id": "2jvwoH3hLT8",
+      "title": "Gera's Avive Towers — WellnessCentric Homes™ Walkthrough",
+      "embedUrl": "https://www.youtube.com/embed/2jvwoH3hLT8?si=I3PG9XjNP-3b2Bz2"
+    },
+    {
+      "id": "5qjxs_AbaVU",
+      "title": "Own The Blue — Private Plunge Pool Residences",
+      "embedUrl": "https://www.youtube.com/embed/5qjxs_AbaVU?si=UdYWzQDnqJEVahMI"
+    }
+  ],
+  "location": {
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.7332613557132!2d73.9832250759557!3d18.540952182556566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c3cece467e17%3A0xee5b703c917a7b00!2sGera's%20Avive%20Towers!5e0!3m2!1sen!2sin!4v1777296428602!5m2!1sen!2sin",
+    "landmarks": [
+      { "place": "EON IT Park", "distance": "2.8 KM", "driveTime": "~6 mins", "category": "Tech Hub" },
+      { "place": "Gera Commerzone", "distance": "1.6 KM", "driveTime": "~4 mins", "category": "Business" },
+      { "place": "Ascendas IT Park", "distance": "1 KM", "driveTime": "~3 mins", "category": "Tech Hub" },
+      { "place": "Pune - Ahmadnagar Highway", "distance": "1.9 KM", "driveTime": "~5 mins", "category": "Transit" },
+      { "place": "Chandan Nagar", "distance": "4.9 KM", "driveTime": "~10 mins", "category": "Neighborhood" },
+      { "place": "Pune Airport", "distance": "9.5 KM", "driveTime": "~18 mins", "category": "Aviation" },
+      { "place": "Pune Railway Station", "distance": "13.5 KM", "driveTime": "~25 mins", "category": "Rail" }
+    ]
+  },
+  "about": {
+    "kicker": "about us",
+    "heading": "Gera Developments",
+    "copy": "We are Gera Developments Private Limited, a company founded on and driven by our philosophy of “Let’s Outdo”. After over 50 years, 64 premium residential and commercial projects, and 8.57+ Million area under development across Indian cities of Pune, Goa, and Bengaluru, we have expanded our horizons, and entered the international market with projects in San Francisco, California, USA. Together with our team of experienced design, engineering and construction specialists, sales and marketing professionals, and resource managers, we collectively strive towards raising the standards of Real Estate in the country - for our customers, partners, and employees.",
+    "image": "/images/about-architecture.jpg",
+    "stats": [
+      { "value": 50, "suffix": "+", "decimals": 0, "label": "Years of Legacy" },
+      { "value": 64, "suffix": "", "decimals": 0, "label": "Premium Projects" },
+      { "value": 8.57, "suffix": "M+", "decimals": 2, "label": "Sq.Ft. Developing" }
+    ]
+  }
+}
