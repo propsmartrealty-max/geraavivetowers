@@ -166,5 +166,84 @@
       { "value": 64, "suffix": "", "decimals": 0, "label": "Premium Projects" },
       { "value": 8.57, "suffix": "M+", "decimals": 2, "label": "Sq.Ft. Developing" }
     ]
-  }
+  },
+  "puneEcosystem": {
+    "kicker": "Gera Pune & Kharadi Ecosystem",
+    "heading": "The Integrated Gera Township Advantage",
+    "subtitle": "From India's 1st WellnessCentric Homes™ to pioneering ChildCentric® Homes and LEED-certified IT Parks, Gera Developments anchors East Kharadi's premier live-work-thrive corridor.",
+    "projects": [
+      {
+        "id": "avive-towers",
+        "pillar": "WellnessCentric™",
+        "name": "Gera’s Avive Towers",
+        "location": "East Kharadi, Pune",
+        "scale": "1.7M Sq. Ft. · 3, 3.5 & 4.5 BHK",
+        "summary": "Flagship WellnessCentric™ residences featuring private plunge pools, expansive sundecks, and 18+ holistic health, recovery, and nature amenities.",
+        "highlights": ["Private Plunge Pools", "Yoga Spa & Pilates", "MahaRERA: PR1261012500289"],
+        "isCurrent": true
+      },
+      {
+        "id": "island-of-joy",
+        "pillar": "ChildCentric®",
+        "name": "Gera’s Island of Joy",
+        "location": "East Kharadi, Pune",
+        "scale": "12.5-Acre Sector · 2, 3 & 4 BHK",
+        "summary": "ChildCentric® integrated township sector featuring 3 clubhouses across 40,000+ sq. ft., Pune's first private Go-Kart racing track, elevated wave pool, and bowling alley.",
+        "highlights": ["40,000+ Sq.Ft. Clubhouses", "Private Go-Kart Track", "Elevated Wave Pool"],
+        "isCurrent": false
+      },
+      {
+        "id": "world-of-joy",
+        "pillar": "ChildCentric®",
+        "name": "Gera’s World of Joy",
+        "location": "Upper Kharadi, Pune",
+        "scale": "2, 3, 3.5 & 4 BHK Homes",
+        "summary": "Flagship ChildCentric® residential community designed around child safety, skill-building academies, and celebrity-partnered sports and arts training.",
+        "highlights": ["Celebrity-Led Academies", "Dedicated Skill Studios", "Child-Safe Design"],
+        "isCurrent": false
+      },
+      {
+        "id": "commerzone",
+        "pillar": "Commercial & IT",
+        "name": "Gera Commerzone",
+        "location": "Kharadi (1.6 KM from Avive)",
+        "scale": "Grade-A LEED IT Park",
+        "summary": "Premier corporate & IT park near EON Free Zone SEZ, providing walk-to-work proximity and sustained rental/appreciation demand in East Kharadi.",
+        "highlights": ["1.6 KM from Avive Towers", "LEED Certified Grade-A", "EON IT Corridor"],
+        "isCurrent": false
+      },
+      {
+        "id": "343-crest",
+        "pillar": "Commercial & IT",
+        "name": "Gera’s 343 Crest",
+        "location": "Upper Kharadi, Pune",
+        "scale": "Mixed-Use Retail & Offices",
+        "summary": "Contemporary mixed-use commercial landmark combining curated retail spaces and smart business offices along Kharadi's growth spine.",
+        "highlights": ["Smart Office Suites", "High-Street Retail", "Upper Kharadi Axis"],
+        "isCurrent": false
+      }
+    ]
+  },
+  "faqs": [
+    {
+      "q": "What is the price range of Gera's Avive Towers in East Kharadi, Pune?",
+      "a": "Residences at Gera's Avive Towers, East Kharadi are priced from ₹1.36 Cr. to ₹3.01 Cr. (All Incl.)* across 3 BHK Sundeck apartments (1062–1264 sq.ft.) and 3, 3.5 & 4.5 BHK Private Plunge Pool residences (1369–2223 sq.ft.)."
+    },
+    {
+      "q": "What is the MahaRERA registration number of Gera's Avive Towers?",
+      "a": "Gera's Avive Towers is registered under MahaRERA Registration No. PR1261012500289, which can be verified directly on https://maharera.mahaonline.gov.in."
+    },
+    {
+      "q": "What makes Gera's WellnessCentric Homes™ unique in Pune?",
+      "a": "Gera's Avive Towers introduces India's 1st WellnessCentric Homes™ in East Kharadi, pairing living-to-pool private plunge pools with 18+ curated amenities including a Yoga & Meditation Area, Spa, Co-branded Gym, Pilates, Nutrition Café, Organic Farming Community Garden, and Half-Olympic Pool."
+    },
+    {
+      "q": "What other Gera Developments projects are part of the Kharadi, Pune ecosystem?",
+      "a": "Gera's Kharadi ecosystem spans WellnessCentric™ Homes (Gera's Avive Towers), ChildCentric® Homes (Gera's Island of Joy in East Kharadi and Gera's World of Joy in Upper Kharadi), and Grade-A commercial hubs (Gera Commerzone near EON IT Park and Gera's 343 Crest)."
+    },
+    {
+      "q": "How far is Gera's Avive Towers from EON IT Park, Gera Commerzone, and Pune Airport?",
+      "a": "Gera's Avive Towers is 1 km from Ascendas IT Park, 1.6 km from Gera Commerzone, 1.9 km from Pune-Ahmadnagar Highway, 2.8 km from EON IT Park, 4.9 km from Chandan Nagar, 9.5 km from Pune Airport, and 13.5 km from Pune Railway Station."
+    }
+  ]
 }

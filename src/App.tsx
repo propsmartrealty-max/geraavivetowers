@@ -38,6 +38,8 @@ import { WaterRippleCanvas } from './components/WaterRippleCanvas';
 import { MasterLayoutSection } from './components/MasterLayoutSection';
 import { InteractiveFloorPlans } from './components/InteractiveFloorPlans';
 import { GallerySection } from './components/GallerySection';
+import { GeraPuneEcosystem } from './components/GeraPuneEcosystem';
+import { FaqSection } from './components/FaqSection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { AnimatedCounter } from './components/AnimatedCounter';
 import {
@@ -221,6 +223,8 @@ export function App() {
             <img
               src={SITE_CONTENT.hero.image}
               alt="Twilight luxury high-rise living room opening onto a private infinity plunge pool overlooking the city skyline"
+              fetchPriority="high"
+              decoding="async"
               className="animate-ken-burns h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#041822] via-[#041822]/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-[#041822]/25 lg:to-[#041822]" />
@@ -270,7 +274,7 @@ export function App() {
                   <a
                     href={RERA_URL}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="underline decoration-[#458ea9] underline-offset-2 hover:text-[#7ac4dc]"
                   >
                     {RERA_URL}
@@ -782,8 +786,10 @@ export function App() {
       </section>
 
       {/* =========================================================
-          10. ABOUT US (#about)
+          10. ABOUT US (#about) & GERA PUNE ECOSYSTEM
       ========================================================= */}
+      <GeraPuneEcosystem onEnquire={openModal} />
+
       <section
         id="about"
         ref={aboutReveal.ref}
@@ -839,8 +845,10 @@ export function App() {
       </section>
 
       {/* =========================================================
-          11. CONTACT US (#seccontactus)
+          11. FAQ & CONTACT US (#seccontactus)
       ========================================================= */}
+      <FaqSection />
+
       <section
         id="seccontactus"
         ref={contactReveal.ref}
@@ -951,7 +959,7 @@ export function App() {
                 <a
                   href={RERA_URL}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="underline hover:text-[#458ea9]"
                 >
                   {RERA_URL}
