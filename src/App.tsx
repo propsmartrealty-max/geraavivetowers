@@ -216,6 +216,7 @@ export function App() {
       {/* =========================================================
           2. CINEMATIC HERO BANNER (.main-banner)
       ========================================================= */}
+      <main>
       <section id="top" className="relative overflow-hidden bg-[#041822] text-white">
         <div className="grid min-h-[640px] lg:min-h-[700px] lg:grid-cols-12">
           {/* Left Visual Render with Ken Burns motion */}
@@ -408,9 +409,9 @@ export function App() {
                 <div className="mb-1 text-[11px] font-semibold tracking-[0.2em] text-[#458ea9] uppercase">
                   Priority Access
                 </div>
-                <h1 className="font-serif-display text-2xl font-semibold text-[#082f42] sm:text-3xl">
+                <h2 className="font-serif-display text-2xl font-semibold text-[#082f42] sm:text-3xl">
                   {SITE_CONTENT.overview.formTitle}
-                </h1>
+                </h2>
                 <p className="mt-1.5 text-xs text-[#082f42]/65">
                   Register for private plunge pool availability, floor plans &amp; exclusive launch
                   offers.
@@ -520,6 +521,8 @@ export function App() {
                 <img
                   src="/images/aerial-towers.jpg"
                   alt="Golden hour aerial view of Gera's Avive Towers overlooking lush green forest canopy and city skyline"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#082f42]/85 via-transparent to-transparent" />
@@ -805,6 +808,8 @@ export function App() {
                 <img
                   src={SITE_CONTENT.about.image}
                   alt="Contemporary blue-tinted glass towers by Gera Developments"
+                  loading="lazy"
+                  decoding="async"
                   className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105"
                 />
               </div>
@@ -939,6 +944,7 @@ export function App() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* =========================================================
           12. FOOTER, RERA & LEGAL DISCLAIMER

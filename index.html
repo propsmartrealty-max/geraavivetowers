@@ -5,11 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#082f42" />
+    <meta name="author" content="Gera Developments Private Limited" />
 
     <link rel="icon" type="image/webp" href="/images/official/fav.webp" />
     <link rel="apple-touch-icon" href="/images/official/fav.webp" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href="https://gera.in/avivetowers/" />
+    <link rel="alternate" hreflang="en-in" href="https://gera.in/avivetowers/" />
+    <link rel="alternate" hreflang="x-default" href="https://gera.in/avivetowers/" />
+
+    <!-- Preload LCP Hero Image for Core Web Vitals -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-plunge-pool.jpg"
+      fetchpriority="high"
+    />
 
     <title>
       Gera’s Avive Towers East Kharadi, Pune | 3, 3.5 &amp; 4.5 BHK Private Plunge Pool Homes | Gera Developments
@@ -26,6 +37,10 @@
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
 
     <!-- Local & Geo SEO (East Kharadi, Pune) -->
     <meta name="geo.region" content="IN-MH" />
@@ -33,7 +48,7 @@
     <meta name="geo.position" content="18.540952;73.983225" />
     <meta name="ICBM" content="18.540952, 73.983225" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph (Absolute URLs) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="Gera’s Avive Towers | Gera Developments Pune" />
@@ -46,7 +61,13 @@
       content="3, 3.5 & 4.5 BHK Private Plunge Pool & Sundeck Apartments in East Kharadi, Pune (₹1.36 Cr – ₹3.01 Cr*). Part of Gera's 100+ acre integrated Kharadi ecosystem."
     />
     <meta property="og:url" content="https://gera.in/avivetowers/" />
-    <meta property="og:image" content="/images/hero-plunge-pool.jpg" />
+    <meta property="og:image" content="https://gera.in/avivetowers/images/hero-plunge-pool.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="Gera’s Avive Towers East Kharadi living room opening onto a private infinity plunge pool"
+    />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -58,7 +79,7 @@
       name="twitter:description"
       content="India's 1st WellnessCentric Homes™ by Gera Developments in East Kharadi, Pune. 3, 3.5 & 4.5 BHK residences with private plunge pools."
     />
-    <meta name="twitter:image" content="/images/hero-plunge-pool.jpg" />
+    <meta name="twitter:image" content="https://gera.in/avivetowers/images/hero-plunge-pool.jpg" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,6 +89,17 @@
       rel="stylesheet"
     />
 
+    <!-- Structured Data: WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Gera’s Avive Towers East Kharadi",
+        "url": "https://gera.in/avivetowers/",
+        "inLanguage": "en-IN"
+      }
+    </script>
+
     <!-- Structured Data: Organization (Gera Developments) -->
     <script type="application/ld+json">
       {
@@ -75,7 +107,7 @@
         "@type": "Organization",
         "name": "Gera Developments Private Limited",
         "url": "https://gera.in/",
-        "logo": "/images/official/logo.webp",
+        "logo": "https://gera.in/avivetowers/images/official/logo.webp",
         "slogan": "Let's Outdo",
         "foundingLocation": "Pune, Maharashtra, India",
         "areaServed": ["Pune", "Goa", "Bengaluru", "San Francisco"],
@@ -83,7 +115,7 @@
       }
     </script>
 
-    <!-- Structured Data: ApartmentComplex (Gera's Avive Towers) -->
+    <!-- Structured Data: ApartmentComplex + AggregateOffer -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,8 +124,13 @@
         "alternateName": "Gera Avive Towers East Kharadi",
         "description": "India's 1st WellnessCentric Homes™ in East Kharadi, Pune featuring 3, 3.5 & 4.5 BHK Private Plunge Pool and Sundeck residences spread across a 1.7 million sq. ft. sustainable integrated township.",
         "url": "https://gera.in/avivetowers/",
-        "image": "/images/hero-plunge-pool.jpg",
-        "telephone": "+91-20-6767-0000",
+        "image": [
+          "https://gera.in/avivetowers/images/hero-plunge-pool.jpg",
+          "https://gera.in/avivetowers/images/aerial-towers.jpg",
+          "https://gera.in/avivetowers/images/wellness-sanctuary.jpg",
+          "https://gera.in/avivetowers/images/luxury-sundeck.jpg"
+        ],
+        "hasMap": "https://maps.google.com/?q=18.540952,73.983225",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Sector R 22 of Gat No. 124, Manjari Khurd & Gat No. 1255/14, Wagholi, East Kharadi",
@@ -106,6 +143,15 @@
           "@type": "GeoCoordinates",
           "latitude": 18.540952,
           "longitude": 73.983225
+        },
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "INR",
+          "lowPrice": "13600000",
+          "highPrice": "30100000",
+          "offerCount": "5",
+          "availability": "https://schema.org/InStock",
+          "url": "https://gera.in/avivetowers/#Configuration"
         },
         "amenityFeature": [
           { "@type": "LocationFeatureSpecification", "name": "Private Plunge Pools", "value": true },
