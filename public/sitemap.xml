@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
@@ -8,26 +9,15 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-in" href="https://gerasavivetowers.in/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gerasavivetowers.in/" />
     <image:image>
       <image:loc>https://gerasavivetowers.in/images/hero-plunge-pool.jpg</image:loc>
       <image:title>Gera’s Avive Towers East Kharadi Private Plunge Pool Residence</image:title>
-      <image:caption>Living room opening onto a private infinity plunge pool at Gera's Avive Towers, East Kharadi, Pune</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://gerasavivetowers.in/images/official/masterplan/master-plan.jpg</image:loc>
       <image:title>Gera’s Avive Towers Official Master Plan East Kharadi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://gerasavivetowers.in/images/official/floorplan3d/f1.jpg</image:loc>
-      <image:title>Gera’s Avive Towers 3D Unit Floor Plan</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://gerasavivetowers.in/images/aerial-towers.jpg</image:loc>
-      <image:title>Gera’s Avive Towers 1.7M Sq.Ft. Integrated Township</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://gerasavivetowers.in/images/wellness-sanctuary.jpg</image:loc>
-      <image:title>WellnessCentric Homes Spa, Yoga Pavilion &amp; Half-Olympic Pool</image:title>
     </image:image>
   </url>
 </urlset>
