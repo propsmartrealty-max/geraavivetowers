@@ -950,10 +950,11 @@ export function App() {
           <div className="mt-7 grid gap-3 sm:grid-cols-3">
             <a
               href={SITE_CONTENT.contact.telHref}
+              aria-label="Call Us"
               className="flex items-center justify-center gap-2 rounded-2xl border border-[#458ea9]/25 bg-[#f7f9f4] px-4 py-3.5 text-xs font-semibold text-[#082f42] transition hover:border-[#458ea9] hover:bg-[#eef6f9]"
             >
               <Phone className="h-4 w-4 text-[#458ea9]" />
-              {SITE_CONTENT.contact.phoneDisplay}
+              Call Us
             </a>
             <a
               href={buildWhatsAppUrl(
@@ -1152,12 +1153,11 @@ export function App() {
 
           <a
             href={SITE_CONTENT.contact.telHref}
-            aria-label={`Call ${SITE_CONTENT.contact.phoneDisplay}`}
-            className="inline-flex items-center gap-2 rounded-full bg-[#082f42] px-4 py-3 text-xs font-semibold tracking-wider text-white shadow-xl shadow-[#082f42]/30 transition hover:bg-[#458ea9]"
+            aria-label="Call Us"
+            className="inline-flex items-center gap-2 rounded-full bg-[#082f42] px-4 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#458ea9]"
           >
             <Phone className="h-4 w-4 text-[#7ac4dc]" />
-            <span className="hidden md:inline">{SITE_CONTENT.contact.phoneDisplay}</span>
-            <span className="md:hidden">Call</span>
+            <span className="hidden sm:inline">Call Us</span>
           </a>
         </div>
 
