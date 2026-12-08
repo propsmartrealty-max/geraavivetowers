@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Maximize2,
   ArrowUpRight,
@@ -116,6 +117,15 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
   const [viewMode, setViewMode] = useState<'official' | 'zoned' | 'blueprint'>('official');
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
+
+  useEffect(() => {
+    if (!zoomSrc) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomSrc(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomSrc]);
 
   const filteredPlans = UNIT_PLANS.filter((p) => p.category === activeCategory);
   const selectedPlan = filteredPlans.find((p) => p.id === selectedPlanId) ?? filteredPlans[0];
@@ -459,34 +469,37 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
         </div>
       </div>
 
-      {/* Floor Plan Zoom Modal */}
-      {zoomSrc && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
-          onClick={() => setZoomSrc(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setZoomSrc(null)}
-            aria-label="Close floor plan zoom"
-            className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-[#458ea9]"
-          >
-            <X className="h-6 w-6" />
-          </button>
+      {/* Floor Plan Zoom Modal (Portal above sticky header) */}
+      {zoomSrc &&
+        createPortal(
           <div
-            className="max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
+            onClick={() => setZoomSrc(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Official 3D Floor Plan Zoom"
           >
-            <img
-              src={zoomSrc}
-              alt="Official Gera's Avive Towers 3D Floor Plan Full View"
-              className="max-h-[85vh] w-auto object-contain"
-            />
-          </div>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => setZoomSrc(null)}
+              aria-label="Close floor plan zoom"
+              className="fixed top-5 right-5 z-[80] rounded-full bg-white/15 p-2.5 text-white shadow-lg transition hover:bg-[#458ea9]"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <div
+              className="max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={zoomSrc}
+                alt="Official Gera's Avive Towers 3D Floor Plan Full View"
+                className="max-h-[85vh] w-auto object-contain"
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

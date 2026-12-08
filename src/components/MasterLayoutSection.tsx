@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Compass,
   Layers,
@@ -78,6 +79,15 @@ export const MasterLayoutSection: React.FC<{ onEnquire: (title: string) => void 
   const [zoomOpen, setZoomOpen] = useState(false);
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
   const activeZone = MASTER_ZONES.find((z) => z.id === activeZoneId) ?? MASTER_ZONES[0];
+
+  useEffect(() => {
+    if (!zoomOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomOpen]);
 
   return (
     <section
@@ -314,34 +324,37 @@ export const MasterLayoutSection: React.FC<{ onEnquire: (title: string) => void 
         </div>
       </div>
 
-      {/* Master Plan Lightbox */}
-      {zoomOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
-          onClick={() => setZoomOpen(false)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setZoomOpen(false)}
-            aria-label="Close master plan zoom"
-            className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-[#458ea9]"
-          >
-            <X className="h-6 w-6" />
-          </button>
+      {/* Master Plan Lightbox (Portal above sticky header) */}
+      {zoomOpen &&
+        createPortal(
           <div
-            className="max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
+            onClick={() => setZoomOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Official Master Plan Zoom"
           >
-            <img
-              src={SITE_CONTENT.masterPlan.image}
-              alt="Official Gera's Avive Towers Master Plan Full View"
-              className="max-h-[85vh] w-auto object-contain"
-            />
-          </div>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={() => setZoomOpen(false)}
+              aria-label="Close master plan zoom"
+              className="fixed top-5 right-5 z-[80] rounded-full bg-white/15 p-2.5 text-white shadow-lg transition hover:bg-[#458ea9]"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            <div
+              className="relative max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={SITE_CONTENT.masterPlan.image}
+                alt="Official Gera's Avive Towers Master Plan Full View"
+                className="max-h-[85vh] w-auto object-contain"
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };

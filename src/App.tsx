@@ -1171,9 +1171,15 @@ export function App() {
       </footer>
 
       {/* =========================================================
-          FLOATING BOTTOM STICKY CTAs (Call, WhatsApp, Brochure, Enquire)
+          FLOATING BOTTOM STICKY CTAs (Reveal smoothly after hero)
       ========================================================= */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex items-center justify-between gap-2 px-3 sm:px-6">
+      <div
+        className={`pointer-events-none fixed inset-x-0 bottom-4 z-30 flex items-center justify-between gap-2 px-3 transition-all duration-300 sm:px-6 ${
+          scrollProgress > 0.04
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-6 opacity-0'
+        }`}
+      >
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             type="button"

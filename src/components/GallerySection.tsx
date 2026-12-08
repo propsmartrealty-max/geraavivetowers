@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Play, Image as ImageIcon, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_VIDEOS, SITE_CONTENT } from '../data/aviveData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
@@ -9,6 +10,15 @@ export const GallerySection: React.FC = () => {
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
 
   const stills = SITE_CONTENT.galleryStills;
+
+  useEffect(() => {
+    if (lightboxIdx === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIdx]);
 
   const nextSlide = () => {
     if (lightboxIdx === null) return;
@@ -178,70 +188,73 @@ export const GallerySection: React.FC = () => {
         )}
       </div>
 
-      {/* Fullscreen Lightbox */}
-      {lightboxIdx !== null && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
-          onClick={() => setLightboxIdx(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxIdx(null)}
-            aria-label="Close lightbox"
-            className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-[#458ea9]"
-          >
-            <X className="h-6 w-6" />
-          </button>
-
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              prevSlide();
-            }}
-            aria-label="Previous image"
-            className="absolute left-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-[#458ea9]"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </button>
-
+      {/* Fullscreen Lightbox (Portal above sticky header) */}
+      {lightboxIdx !== null &&
+        createPortal(
           <div
-            className="max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#082f42] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
+            onClick={() => setLightboxIdx(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Gallery Image Lightbox"
           >
-            <img
-              src={stills[lightboxIdx].src}
-              alt={stills[lightboxIdx].title}
-              className="max-h-[75vh] w-full object-contain bg-black"
-            />
-            <div className="flex items-center justify-between px-6 py-4 text-white">
-              <div>
-                <h5 className="font-serif-display text-2xl font-semibold">
-                  {stills[lightboxIdx].title}
-                </h5>
-                <p className="text-xs text-white/75">{stills[lightboxIdx].caption}</p>
-              </div>
-              <span className="font-mono text-xs text-[#7ac4dc]">
-                {lightboxIdx + 1} / {stills.length}
-              </span>
-            </div>
-          </div>
+            <button
+              type="button"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close lightbox"
+              className="fixed top-5 right-5 z-[80] rounded-full bg-white/15 p-2.5 text-white shadow-lg transition hover:bg-[#458ea9]"
+            >
+              <X className="h-6 w-6" />
+            </button>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              nextSlide();
-            }}
-            aria-label="Next image"
-            className="absolute right-4 rounded-full bg-white/10 p-3 text-white transition hover:bg-[#458ea9]"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                prevSlide();
+              }}
+              aria-label="Previous image"
+              className="fixed left-4 z-[80] rounded-full bg-white/15 p-3 text-white shadow-lg transition hover:bg-[#458ea9]"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            <div
+              className="max-w-5xl overflow-hidden rounded-3xl border border-white/15 bg-[#082f42] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <img
+                src={stills[lightboxIdx].src}
+                alt={stills[lightboxIdx].title}
+                className="max-h-[75vh] w-full object-contain bg-black"
+              />
+              <div className="flex items-center justify-between px-6 py-4 text-white">
+                <div>
+                  <h5 className="font-serif-display text-2xl font-semibold">
+                    {stills[lightboxIdx].title}
+                  </h5>
+                  <p className="text-xs text-white/75">{stills[lightboxIdx].caption}</p>
+                </div>
+                <span className="font-mono text-xs text-[#7ac4dc]">
+                  {lightboxIdx + 1} / {stills.length}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                nextSlide();
+              }}
+              aria-label="Next image"
+              className="fixed right-4 z-[80] rounded-full bg-white/15 p-3 text-white shadow-lg transition hover:bg-[#458ea9]"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
