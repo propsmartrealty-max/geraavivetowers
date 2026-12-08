@@ -1,14 +1,20 @@
 import React, { useState } from 'react';
-import { Building2, Sparkles, MapPin, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { Building2, Sparkles, MapPin, ArrowUpRight, CheckCircle2, Compass } from 'lucide-react';
 import { SITE_CONTENT } from '../data/aviveData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
-type EcosystemPillar = 'All' | 'WellnessCentric™' | 'ChildCentric®' | 'Commercial & IT';
+type EcosystemPillar =
+  | 'All'
+  | 'WellnessCentric™'
+  | 'ChildCentric®'
+  | 'Luxury'
+  | 'Commercial & IT';
 
 const PILLARS: EcosystemPillar[] = [
   'All',
   'WellnessCentric™',
   'ChildCentric®',
+  'Luxury',
   'Commercial & IT',
 ];
 
@@ -64,11 +70,27 @@ export const GeraPuneEcosystem: React.FC<{ onEnquire: (title: string) => void }>
           </div>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Pune Micro-Market Corridors Bar */}
+        <div className="mt-8 flex flex-wrap items-center gap-2 rounded-2xl border border-white/10 bg-[#041822]/55 px-4 py-3 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider text-[#7ac4dc] uppercase">
+            <Compass className="h-3.5 w-3.5" />
+            Pune Micro-Markets:
+          </span>
+          {SITE_CONTENT.puneEcosystem.corridors.map((corridor) => (
+            <span
+              key={corridor}
+              className="rounded-full border border-white/10 bg-[#0a3245] px-3 py-1 text-[11px] text-white/85"
+            >
+              {corridor}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, idx) => (
             <article
               key={project.id}
-              style={{ transitionDelay: `${idx * 75}ms` }}
+              style={{ transitionDelay: `${Math.min(idx, 5) * 60}ms` }}
               className={`group flex flex-col justify-between rounded-3xl border p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
                 project.isCurrent
                   ? 'border-[#7ac4dc] bg-gradient-to-br from-[#0e435c] to-[#082f42] shadow-xl'
