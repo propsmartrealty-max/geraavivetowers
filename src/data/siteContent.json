@@ -10,6 +10,13 @@
     "qrImage": "/images/official/qr.webp",
     "copyright": "Copyright © Gera 2026. All rights reserved."
   },
+  "contact": {
+    "phoneDisplay": "+91 77440 09295",
+    "phoneRaw": "917744009295",
+    "telHref": "tel:+917744009295",
+    "whatsappBase": "https://wa.me/917744009295",
+    "email": "propsmartrealty@gmail.com"
+  },
   "rera": {
     "number": "PR1261012500289",
     "url": "https://maharera.mahaonline.gov.in",

@@ -15,6 +15,9 @@ import {
   ChevronDown,
   Waves,
   Clock,
+  MessageCircle,
+  Mail,
+  Loader2,
 } from 'lucide-react';
 import {
   SITE_CONTENT,
@@ -42,6 +45,11 @@ import { GeraPuneEcosystem } from './components/GeraPuneEcosystem';
 import { FaqSection } from './components/FaqSection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { AnimatedCounter } from './components/AnimatedCounter';
+import {
+  submitLeadToEmail,
+  buildWhatsAppUrl,
+  LeadSubmitResult,
+} from './utils/leadSubmit';
 import {
   useScrollProgress,
   useScrollReveal,
@@ -74,11 +82,13 @@ export function App() {
   const [selectedLandmark, setSelectedLandmark] = useState(LOCATION_DISTANCES[0]);
   const [amenityFilter, setAmenityFilter] = useState<AmenityFilter>('All');
 
-  const [overviewForm, setOverviewForm] = useState({ name: '', email: '', phone: '' });
-  const [overviewSubmitted, setOverviewSubmitted] = useState(false);
+  const [overviewForm, setOverviewForm] = useState({ name: '', email: '', phone: '', honeypot: '' });
+  const [overviewSubmitting, setOverviewSubmitting] = useState(false);
+  const [overviewResult, setOverviewResult] = useState<LeadSubmitResult | null>(null);
 
-  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '' });
-  const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', honeypot: '' });
+  const [contactSubmitting, setContactSubmitting] = useState(false);
+  const [contactResult, setContactResult] = useState<LeadSubmitResult | null>(null);
 
   const amenityScrollRef = useRef<HTMLDivElement | null>(null);
   const scrollProgress = useScrollProgress();
@@ -113,16 +123,40 @@ export function App() {
     el.scrollBy({ left: direction === 'next' ? step : -step, behavior: 'smooth' });
   };
 
-  const handleOverviewSubmit = (e: React.FormEvent) => {
+  const handleOverviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!overviewForm.name.trim() || !overviewForm.phone.trim()) return;
-    setOverviewSubmitted(true);
+    if (overviewSubmitting) return;
+    setOverviewSubmitting(true);
+    try {
+      const res = await submitLeadToEmail({
+        name: overviewForm.name,
+        email: overviewForm.email,
+        phone: overviewForm.phone,
+        context: 'Overview Priority Access',
+        honeypot: overviewForm.honeypot,
+      });
+      setOverviewResult(res);
+    } finally {
+      setOverviewSubmitting(false);
+    }
   };
 
-  const handleContactSubmit = (e: React.FormEvent) => {
+  const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactForm.name.trim() || !contactForm.phone.trim()) return;
-    setContactSubmitted(true);
+    if (contactSubmitting) return;
+    setContactSubmitting(true);
+    try {
+      const res = await submitLeadToEmail({
+        name: contactForm.name,
+        email: contactForm.email,
+        phone: contactForm.phone,
+        context: 'Contact Us Section Enquiry',
+        honeypot: contactForm.honeypot,
+      });
+      setContactResult(res);
+    } finally {
+      setContactSubmitting(false);
+    }
   };
 
   return (
@@ -417,20 +451,40 @@ export function App() {
                   offers.
                 </p>
 
-                {overviewSubmitted ? (
+                {overviewResult ? (
                   <div className="mt-6 rounded-2xl border border-[#458ea9]/30 bg-[#eef6f9] p-6 text-center">
                     <CheckCircle2 className="mx-auto h-10 w-10 text-[#458ea9]" />
                     <h4 className="font-serif-display mt-3 text-xl font-semibold text-[#082f42]">
                       Thank You, {overviewForm.name}
                     </h4>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#082f42]/75">
-                      Your request has been received. Our team will reach out shortly.
+                      {overviewResult.deliveredVia === 'api'
+                        ? `Your request has been sent to ${SITE_CONTENT.contact.email}. Our specialist will reach out shortly.`
+                        : 'Your request is ready. Connect instantly via WhatsApp or Call below.'}
                     </p>
+                    <div className="mt-4 flex justify-center gap-2">
+                      <a
+                        href={overviewResult.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#1f8a5b] px-4 py-2 text-xs font-semibold text-white"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" />
+                        WhatsApp
+                      </a>
+                      <a
+                        href={SITE_CONTENT.contact.telHref}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#082f42] px-4 py-2 text-xs font-semibold text-white"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        Call Now
+                      </a>
+                    </div>
                     <button
                       type="button"
                       onClick={() => {
-                        setOverviewSubmitted(false);
-                        setOverviewForm({ name: '', email: '', phone: '' });
+                        setOverviewResult(null);
+                        setOverviewForm({ name: '', email: '', phone: '', honeypot: '' });
                       }}
                       className="mt-4 text-xs font-semibold text-[#458ea9] underline"
                     >
@@ -439,6 +493,18 @@ export function App() {
                   </div>
                 ) : (
                   <form onSubmit={handleOverviewSubmit} className="mt-6 space-y-4">
+                    <input
+                      type="text"
+                      name="_gotcha"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={overviewForm.honeypot}
+                      onChange={(e) =>
+                        setOverviewForm({ ...overviewForm, honeypot: e.target.value })
+                      }
+                      className="hidden"
+                      aria-hidden="true"
+                    />
                     <input
                       type="text"
                       required
@@ -481,9 +547,17 @@ export function App() {
                     </div>
                     <button
                       type="submit"
-                      className="btn-shimmer w-full rounded-full bg-[#458ea9] py-3.5 text-sm font-semibold tracking-wider text-white uppercase shadow-lg shadow-[#458ea9]/25 transition hover:bg-[#082f42]"
+                      disabled={overviewSubmitting}
+                      className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-[#458ea9] py-3.5 text-sm font-semibold tracking-wider text-white uppercase shadow-lg shadow-[#458ea9]/25 transition hover:bg-[#082f42] disabled:opacity-60"
                     >
-                      Submit
+                      {overviewSubmitting ? (
+                        <>
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        'Submit'
+                      )}
                     </button>
                   </form>
                 )}
@@ -872,21 +946,70 @@ export function App() {
             Schedule a private site tour or request complete pricing &amp; availability.
           </p>
 
-          <div className="mt-10 rounded-3xl border border-[#458ea9]/25 bg-[#f7f9f4] p-7 text-left shadow-sm sm:p-10">
-            {contactSubmitted ? (
+          {/* Direct Call, WhatsApp & Email Action Strip */}
+          <div className="mt-7 grid gap-3 sm:grid-cols-3">
+            <a
+              href={SITE_CONTENT.contact.telHref}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#458ea9]/25 bg-[#f7f9f4] px-4 py-3.5 text-xs font-semibold text-[#082f42] transition hover:border-[#458ea9] hover:bg-[#eef6f9]"
+            >
+              <Phone className="h-4 w-4 text-[#458ea9]" />
+              {SITE_CONTENT.contact.phoneDisplay}
+            </a>
+            <a
+              href={buildWhatsAppUrl(
+                "Hi, I would like to enquire about Gera's Avive Towers, East Kharadi."
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#1f8a5b]/30 bg-[#eef9f3] px-4 py-3.5 text-xs font-semibold text-[#176e48] transition hover:bg-[#1f8a5b] hover:text-white"
+            >
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp Enquiry
+            </a>
+            <a
+              href={`mailto:${SITE_CONTENT.contact.email}`}
+              className="flex items-center justify-center gap-2 rounded-2xl border border-[#458ea9]/25 bg-[#f7f9f4] px-4 py-3.5 text-xs font-semibold text-[#082f42] transition hover:border-[#458ea9] hover:bg-[#eef6f9]"
+            >
+              <Mail className="h-4 w-4 text-[#458ea9]" />
+              {SITE_CONTENT.contact.email}
+            </a>
+          </div>
+
+          <div className="mt-8 rounded-3xl border border-[#458ea9]/25 bg-[#f7f9f4] p-7 text-left shadow-sm sm:p-10">
+            {contactResult ? (
               <div className="py-6 text-center">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-[#458ea9]" />
                 <h5 className="font-serif-display mt-3 text-2xl font-semibold text-[#082f42]">
                   Thank You for Reaching Out, {contactForm.name}
                 </h5>
                 <p className="mt-2 text-sm text-[#082f42]/75">
-                  Our Gera&apos;s Avive Towers advisor will contact you shortly.
+                  {contactResult.deliveredVia === 'api'
+                    ? `Your enquiry has been sent to ${SITE_CONTENT.contact.email}. Our Gera's Avive Towers advisor will contact you shortly.`
+                    : 'Your enquiry is ready. Connect immediately via WhatsApp or Call below.'}
                 </p>
+                <div className="mt-4 flex justify-center gap-3">
+                  <a
+                    href={contactResult.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1f8a5b] px-5 py-2.5 text-xs font-semibold text-white"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp Now
+                  </a>
+                  <a
+                    href={SITE_CONTENT.contact.telHref}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#082f42] px-5 py-2.5 text-xs font-semibold text-white"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call Now
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={() => {
-                    setContactSubmitted(false);
-                    setContactForm({ name: '', email: '', phone: '' });
+                    setContactResult(null);
+                    setContactForm({ name: '', email: '', phone: '', honeypot: '' });
                   }}
                   className="mt-5 text-xs font-semibold text-[#458ea9] underline"
                 >
@@ -895,6 +1018,16 @@ export function App() {
               </div>
             ) : (
               <form onSubmit={handleContactSubmit} className="space-y-4">
+                <input
+                  type="text"
+                  name="_gotcha"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={contactForm.honeypot}
+                  onChange={(e) => setContactForm({ ...contactForm, honeypot: e.target.value })}
+                  className="hidden"
+                  aria-hidden="true"
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <input
                     type="text"
@@ -935,9 +1068,17 @@ export function App() {
                 </div>
                 <button
                   type="submit"
-                  className="btn-shimmer w-full rounded-full bg-[#082f42] py-4 text-sm font-semibold tracking-wider text-white uppercase shadow-lg transition hover:bg-[#458ea9]"
+                  disabled={contactSubmitting}
+                  className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-[#082f42] py-4 text-sm font-semibold tracking-wider text-white uppercase shadow-lg transition hover:bg-[#458ea9] disabled:opacity-60"
                 >
-                  Submit
+                  {contactSubmitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    'Submit'
+                  )}
                 </button>
               </form>
             )}
@@ -995,26 +1136,54 @@ export function App() {
       </footer>
 
       {/* =========================================================
-          FLOATING BOTTOM STICKY CTAs
+          FLOATING BOTTOM STICKY CTAs (Call, WhatsApp, Brochure, Enquire)
       ========================================================= */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex items-center justify-between px-4 sm:px-6">
-        <button
-          type="button"
-          onClick={() => openModal('Download Project Brochure')}
-          className="btn-shimmer pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#458ea9] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#082f42]"
-        >
-          <Download className="h-4 w-4" />
-          Download Brochure
-        </button>
+      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30 flex items-center justify-between gap-2 px-3 sm:px-6">
+        <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => openModal('Download Project Brochure')}
+            className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[#458ea9] px-4 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#082f42] sm:px-5"
+          >
+            <Download className="h-4 w-4" />
+            <span className="hidden sm:inline">Download Brochure</span>
+            <span className="sm:hidden">Brochure</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => openModal('Enquire Form')}
-          className="btn-shimmer pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#082f42] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#458ea9]"
-        >
-          <Phone className="h-4 w-4" />
-          Enquire Now
-        </button>
+          <a
+            href={SITE_CONTENT.contact.telHref}
+            aria-label={`Call ${SITE_CONTENT.contact.phoneDisplay}`}
+            className="inline-flex items-center gap-2 rounded-full bg-[#082f42] px-4 py-3 text-xs font-semibold tracking-wider text-white shadow-xl shadow-[#082f42]/30 transition hover:bg-[#458ea9]"
+          >
+            <Phone className="h-4 w-4 text-[#7ac4dc]" />
+            <span className="hidden md:inline">{SITE_CONTENT.contact.phoneDisplay}</span>
+            <span className="md:hidden">Call</span>
+          </a>
+        </div>
+
+        <div className="pointer-events-auto flex items-center gap-2">
+          <a
+            href={buildWhatsAppUrl(
+              "Hi, I am interested in Gera's Avive Towers, East Kharadi."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp Enquiry"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1f8a5b] px-4 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#176e48]"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span className="hidden sm:inline">WhatsApp</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => openModal('Enquire Form')}
+            className="btn-shimmer inline-flex items-center gap-2 rounded-full bg-[#082f42] px-4 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-xl shadow-[#082f42]/30 transition hover:bg-[#458ea9] sm:px-5"
+          >
+            <Phone className="h-4 w-4" />
+            Enquire Now
+          </button>
+        </div>
       </div>
 
       {/* Enquiry Modal */}

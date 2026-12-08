@@ -1,6 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { X, CheckCircle2, PhoneCall, Sparkles } from 'lucide-react';
-import { RERA_NUMBER } from '../data/aviveData';
+import {
+  X,
+  CheckCircle2,
+  PhoneCall,
+  Sparkles,
+  MessageCircle,
+  Loader2,
+  Mail,
+} from 'lucide-react';
+import { RERA_NUMBER, SITE_CONTENT } from '../data/aviveData';
+import {
+  submitLeadToEmail,
+  buildWhatsAppUrl,
+  LeadSubmitResult,
+} from '../utils/leadSubmit';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -16,11 +29,16 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<LeadSubmitResult | null>(null);
 
   useEffect(() => {
     if (isOpen) {
-      setSubmitted(false);
+      setResult(null);
+      setError(null);
+      setSubmitting(false);
     }
   }, [isOpen, contextTitle]);
 
@@ -35,11 +53,35 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
+    if (submitting) return;
+    setError(null);
+    setSubmitting(true);
+
+    try {
+      const res = await submitLeadToEmail({
+        name,
+        email,
+        phone,
+        context: contextTitle,
+        honeypot,
+      });
+      setResult(res);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit enquiry. Please try again.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const quickWhatsApp = buildWhatsAppUrl(
+    `Hi, I am interested in ${contextTitle} at Gera's Avive Towers, East Kharadi.`
+  );
 
   return (
     <div
@@ -53,7 +95,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#458ea9]/30 bg-white shadow-2xl animate-fade-in-up"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top accent bar */}
         <div className="bg-[#082f42] px-6 py-5 text-white">
           <button
             type="button"
@@ -76,26 +117,69 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
         </div>
 
         <div className="p-6">
-          {submitted ? (
-            <div className="py-6 text-center">
+          {result ? (
+            <div className="py-4 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-[#458ea9]" />
               <h4 className="font-serif-display mt-3 text-2xl font-semibold text-[#082f42]">
                 Thank You, {name}
               </h4>
               <p className="mt-2 text-sm leading-relaxed text-[#082f42]/75">
-                Our WellnessCentric Homes™ relationship specialist will connect with you shortly
-                with floor plans, pricing details, and the official e-brochure.
+                {result.deliveredVia === 'api'
+                  ? `Your enquiry has been sent to ${SITE_CONTENT.contact.email}. Our specialist will connect with you shortly.`
+                  : `Your enquiry is ready. You can connect immediately via WhatsApp or Email below.`}
               </p>
+
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <a
+                  href={result.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1f8a5b] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#176e48]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp Now
+                </a>
+                <a
+                  href={SITE_CONTENT.contact.telHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#458ea9] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#082f42]"
+                >
+                  <PhoneCall className="h-4 w-4" />
+                  Call Now
+                </a>
+              </div>
+
+              {result.deliveredVia === 'fallback' && (
+                <a
+                  href={result.mailtoUrl}
+                  className="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#458ea9] underline"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  Send via Email App ({SITE_CONTENT.contact.email})
+                </a>
+              )}
+
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 w-full rounded-full bg-[#082f42] py-3 text-sm font-semibold text-white transition hover:bg-[#458ea9]"
+                className="mt-5 w-full rounded-full bg-[#082f42] py-3 text-sm font-semibold text-white transition hover:bg-[#458ea9]"
               >
                 Back to Avive Towers
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Anti-bot honeypot */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+                aria-hidden="true"
+              />
+
               <div>
                 <label className="mb-1.5 block text-xs font-semibold tracking-wider text-[#082f42]/75 uppercase">
                   Your Name
@@ -139,19 +223,55 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                     maxLength={10}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                    placeholder="Enter your number"
+                    placeholder="Enter your 10-digit number"
                     className="w-full bg-transparent px-3.5 py-3 text-sm text-[#082f42] outline-none"
                   />
                 </div>
               </div>
 
+              {error && (
+                <p className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+                  {error}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#458ea9] py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-[#458ea9]/25 transition hover:bg-[#082f42]"
+                disabled={submitting}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#458ea9] py-3.5 text-sm font-semibold tracking-wide text-white shadow-lg shadow-[#458ea9]/25 transition hover:bg-[#082f42] disabled:opacity-60"
               >
-                <PhoneCall className="h-4 w-4" />
-                Submit Enquiry
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Sending Enquiry...
+                  </>
+                ) : (
+                  <>
+                    <PhoneCall className="h-4 w-4" />
+                    Submit Enquiry
+                  </>
+                )}
               </button>
+
+              {/* Direct Call & WhatsApp Bar */}
+              <div className="grid grid-cols-2 gap-2.5 border-t border-[#458ea9]/15 pt-3">
+                <a
+                  href={SITE_CONTENT.contact.telHref}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#082f42]/20 bg-[#f7f9f4] py-2 text-xs font-semibold text-[#082f42] transition hover:bg-[#082f42] hover:text-white"
+                >
+                  <PhoneCall className="h-3.5 w-3.5 text-[#458ea9]" />
+                  {SITE_CONTENT.contact.phoneDisplay}
+                </a>
+                <a
+                  href={quickWhatsApp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1f8a5b]/30 bg-[#eef9f3] py-2 text-xs font-semibold text-[#176e48] transition hover:bg-[#1f8a5b] hover:text-white"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WhatsApp
+                </a>
+              </div>
 
               <p className="text-center text-[11px] text-[#082f42]/55">
                 MahaRERA Registration No.: {RERA_NUMBER}
