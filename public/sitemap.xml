@@ -4,30 +4,30 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://gera.in/avivetowers/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://gerasavivetowers.in/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://gera.in/avivetowers/images/hero-plunge-pool.jpg</image:loc>
+      <image:loc>https://gerasavivetowers.in/images/hero-plunge-pool.jpg</image:loc>
       <image:title>Gera’s Avive Towers East Kharadi Private Plunge Pool Residence</image:title>
       <image:caption>Living room opening onto a private infinity plunge pool at Gera's Avive Towers, East Kharadi, Pune</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://gera.in/avivetowers/images/aerial-towers.jpg</image:loc>
+      <image:loc>https://gerasavivetowers.in/images/official/masterplan/master-plan.jpg</image:loc>
+      <image:title>Gera’s Avive Towers Official Master Plan East Kharadi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gerasavivetowers.in/images/official/floorplan3d/f1.jpg</image:loc>
+      <image:title>Gera’s Avive Towers 3D Unit Floor Plan</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://gerasavivetowers.in/images/aerial-towers.jpg</image:loc>
       <image:title>Gera’s Avive Towers 1.7M Sq.Ft. Integrated Township</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://gera.in/avivetowers/images/wellness-sanctuary.jpg</image:loc>
+      <image:loc>https://gerasavivetowers.in/images/wellness-sanctuary.jpg</image:loc>
       <image:title>WellnessCentric Homes Spa, Yoga Pavilion &amp; Half-Olympic Pool</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://gera.in/avivetowers/images/luxury-sundeck.jpg</image:loc>
-      <image:title>3 BHK Sundeck Residence Living Suite at East Kharadi</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://gera.in/avivetowers/images/about-architecture.jpg</image:loc>
-      <image:title>Gera Developments Architectural Landmarks in Pune</image:title>
     </image:image>
   </url>
 </urlset>

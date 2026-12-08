@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gera.in/avivetowers/sitemap.xml
+Sitemap: https://gerasavivetowers.in/sitemap.xml

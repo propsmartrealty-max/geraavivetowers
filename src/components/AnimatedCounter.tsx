@@ -11,10 +11,11 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
   target,
   decimals = 0,
   suffix = '',
-  duration = 1400,
+  duration = 1200,
 }) => {
-  const [count, setCount] = useState(0);
-  const [hasStarted, setHasStarted] = useState(false);
+  // Start with the real target value so Googlebot and fast-scrolling users never see 0
+  const [count, setCount] = useState(target);
+  const [hasAnimated, setHasAnimated] = useState(false);
   const ref = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
@@ -23,21 +24,22 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) {
-          setHasStarted(true);
+        if (entry.isIntersecting && !hasAnimated) {
+          setHasAnimated(true);
           observer.unobserve(el);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.1 }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasStarted]);
+  }, [hasAnimated]);
 
   useEffect(() => {
-    if (!hasStarted) return;
+    if (!hasAnimated) return;
 
+    const startVal = target * 0.65;
     let start: number | null = null;
     let rafId: number;
 
@@ -45,9 +47,8 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
       if (start === null) start = timestamp;
       const elapsed = timestamp - start;
       const progress = Math.min(1, elapsed / duration);
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(target * eased);
+      setCount(startVal + (target - startVal) * eased);
 
       if (progress < 1) {
         rafId = requestAnimationFrame(step);
@@ -58,7 +59,7 @@ export const AnimatedCounter: React.FC<AnimatedCounterProps> = ({
 
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
-  }, [hasStarted, target, duration]);
+  }, [hasAnimated, target, duration]);
 
   return (
     <span ref={ref}>
