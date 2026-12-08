@@ -8,6 +8,8 @@ export interface UnitPlan {
   bedrooms: string;
   highlight: string;
   hasPlungePool: boolean;
+  officialImage: string;
+  officialPreview: string;
 }
 
 export interface ConfigRow {

@@ -667,7 +667,7 @@ export function App() {
                     className="group flex h-44 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0a3245] p-5 text-center transition duration-300 hover:-translate-y-1.5 hover:border-[#7ac4dc]/60 hover:bg-[#0d3d54] hover:shadow-xl"
                   >
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#458ea9] bg-white shadow-md transition duration-300 group-hover:scale-110 group-hover:border-[#7ac4dc]">
-                      <AmenityIcon iconKey={amenity.iconKey} />
+                      <AmenityIcon iconId={amenity.id} name={amenity.name} />
                     </div>
                     <p className="mt-4 text-sm leading-snug font-medium text-white/95">
                       {amenity.name}

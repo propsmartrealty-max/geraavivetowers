@@ -1,67 +1,23 @@
 import React, { useState } from 'react';
 import { Play, Image as ImageIcon, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
-import { GALLERY_VIDEOS } from '../data/aviveData';
+import { GALLERY_VIDEOS, SITE_CONTENT } from '../data/aviveData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-
-interface GalleryStill {
-  id: string;
-  src: string;
-  title: string;
-  caption: string;
-  category: 'Residences' | 'Wellness';
-}
-
-const GALLERY_STILLS: GalleryStill[] = [
-  {
-    id: 'hero-pool',
-    src: '/images/hero-plunge-pool.jpg',
-    title: 'Living Room to Private Plunge Pool',
-    caption: 'Seamless indoor-outdoor transition with twilight city skyline views',
-    category: 'Residences',
-  },
-  {
-    id: 'wellness-spa',
-    src: '/images/wellness-sanctuary.jpg',
-    title: 'Half-Olympic Pool & Yoga Pavilion',
-    caption: 'Travertine stone decks, timber yoga sanctuary & lush tropical greens',
-    category: 'Wellness',
-  },
-  {
-    id: 'sundeck-living',
-    src: '/images/luxury-sundeck.jpg',
-    title: '3 BHK Sundeck Living Suite',
-    caption: 'Sunlit timber sundeck overlooking East Kharadi & rolling green hills',
-    category: 'Residences',
-  },
-  {
-    id: 'aerial-township',
-    src: '/images/aerial-towers.jpg',
-    title: 'Golden-Hour Township Panorama',
-    caption: '1.7 million sq. ft. sustainable integrated township surrounded by canopy',
-    category: 'Wellness',
-  },
-  {
-    id: 'architecture',
-    src: '/images/about-architecture.jpg',
-    title: 'Contemporary Glass Facade',
-    caption: 'Gera Developments architectural signature in East Kharadi',
-    category: 'Residences',
-  },
-];
 
 export const GallerySection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'stills' | 'videos'>('stills');
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
 
+  const stills = SITE_CONTENT.galleryStills;
+
   const nextSlide = () => {
     if (lightboxIdx === null) return;
-    setLightboxIdx((lightboxIdx + 1) % GALLERY_STILLS.length);
+    setLightboxIdx((lightboxIdx + 1) % stills.length);
   };
 
   const prevSlide = () => {
     if (lightboxIdx === null) return;
-    setLightboxIdx((lightboxIdx - 1 + GALLERY_STILLS.length) % GALLERY_STILLS.length);
+    setLightboxIdx((lightboxIdx - 1 + stills.length) % stills.length);
   };
 
   return (
@@ -81,7 +37,6 @@ export const GallerySection: React.FC = () => {
             </h4>
           </div>
 
-          {/* Interactive Gallery Mode Tabs */}
           <div className="inline-flex rounded-full border border-[#458ea9]/25 bg-white p-1.5 shadow-sm">
             <button
               type="button"
@@ -93,7 +48,7 @@ export const GallerySection: React.FC = () => {
               }`}
             >
               <ImageIcon className="h-3.5 w-3.5" />
-              Curated Stills
+              Official Renders &amp; Stills
             </button>
             <button
               type="button"
@@ -112,15 +67,17 @@ export const GallerySection: React.FC = () => {
 
         {activeTab === 'stills' ? (
           <div className="mt-12 grid gap-6 md:grid-cols-12">
-            {/* Featured Large Card */}
+            {/* Featured Large Official Render */}
             <button
               type="button"
               onClick={() => setLightboxIdx(0)}
               className="group relative overflow-hidden rounded-3xl text-left shadow-xl md:col-span-7"
             >
               <img
-                src={GALLERY_STILLS[0].src}
-                alt={GALLERY_STILLS[0].title}
+                src={stills[0].src}
+                alt={stills[0].title}
+                loading="lazy"
+                decoding="async"
                 className="h-[340px] w-full object-cover transition duration-700 group-hover:scale-105 sm:h-[430px]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#041822]/90 via-[#041822]/20 to-transparent" />
@@ -129,18 +86,18 @@ export const GallerySection: React.FC = () => {
               </div>
               <div className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="rounded-full bg-[#458ea9] px-3 py-1 text-[10px] font-semibold tracking-wider uppercase">
-                  {GALLERY_STILLS[0].category}
+                  {stills[0].category}
                 </span>
                 <h5 className="font-serif-display mt-2 text-2xl font-semibold sm:text-3xl">
-                  {GALLERY_STILLS[0].title}
+                  {stills[0].title}
                 </h5>
-                <p className="mt-1 text-xs text-white/80">{GALLERY_STILLS[0].caption}</p>
+                <p className="mt-1 text-xs text-white/80">{stills[0].caption}</p>
               </div>
             </button>
 
             {/* Right Bento Stack */}
             <div className="grid gap-6 md:col-span-5">
-              {GALLERY_STILLS.slice(1, 3).map((still, idx) => (
+              {stills.slice(1, 3).map((still, idx) => (
                 <button
                   key={still.id}
                   type="button"
@@ -150,6 +107,8 @@ export const GallerySection: React.FC = () => {
                   <img
                     src={still.src}
                     alt={still.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-[202px] w-full object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#041822]/85 via-transparent to-transparent" />
@@ -166,8 +125,8 @@ export const GallerySection: React.FC = () => {
               ))}
             </div>
 
-            {/* Bottom 2-Column Strip */}
-            {GALLERY_STILLS.slice(3).map((still, idx) => (
+            {/* Bottom 2-Column Official Strip */}
+            {stills.slice(3).map((still, idx) => (
               <button
                 key={still.id}
                 type="button"
@@ -177,6 +136,8 @@ export const GallerySection: React.FC = () => {
                 <img
                   src={still.src}
                   alt={still.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-[240px] w-full object-cover transition duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#041822]/85 via-transparent to-transparent" />
@@ -251,19 +212,19 @@ export const GallerySection: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src={GALLERY_STILLS[lightboxIdx].src}
-              alt={GALLERY_STILLS[lightboxIdx].title}
+              src={stills[lightboxIdx].src}
+              alt={stills[lightboxIdx].title}
               className="max-h-[75vh] w-full object-contain bg-black"
             />
             <div className="flex items-center justify-between px-6 py-4 text-white">
               <div>
                 <h5 className="font-serif-display text-2xl font-semibold">
-                  {GALLERY_STILLS[lightboxIdx].title}
+                  {stills[lightboxIdx].title}
                 </h5>
-                <p className="text-xs text-white/75">{GALLERY_STILLS[lightboxIdx].caption}</p>
+                <p className="text-xs text-white/75">{stills[lightboxIdx].caption}</p>
               </div>
               <span className="font-mono text-xs text-[#7ac4dc]">
-                {lightboxIdx + 1} / {GALLERY_STILLS.length}
+                {lightboxIdx + 1} / {stills.length}
               </span>
             </div>
           </div>

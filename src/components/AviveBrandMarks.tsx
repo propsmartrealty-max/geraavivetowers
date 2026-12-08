@@ -190,47 +190,15 @@ export const FloorPlanBlueprint: React.FC<{ hasPlungePool: boolean; unitId: stri
   );
 };
 
-export const AmenityIcon: React.FC<{ iconKey: AmenityItem['iconKey'] }> = ({ iconKey }) => {
-  const props = { className: 'h-7 w-7 text-[#458ea9]', strokeWidth: 1.65 };
-
-  switch (iconKey) {
-    case 'yoga':
-      return <Sparkles {...props} />;
-    case 'spa':
-      return <Droplets {...props} />;
-    case 'gym':
-      return <Dumbbell {...props} />;
-    case 'cafe':
-      return <Coffee {...props} />;
-    case 'garden':
-      return <Sprout {...props} />;
-    case 'jogging':
-      return <Footprints {...props} />;
-    case 'pilates':
-      return <Activity {...props} />;
-    case 'pool':
-      return <Waves {...props} />;
-    case 'zumba':
-      return <Music {...props} />;
-    case 'theatre':
-      return <Film {...props} />;
-    case 'flexispace':
-      return <LayoutGrid {...props} />;
-    case 'library':
-      return <BookOpen {...props} />;
-    case 'badminton':
-      return <Feather {...props} />;
-    case 'squash':
-      return <Target {...props} />;
-    case 'pickleball':
-      return <CircleDot {...props} />;
-    case 'kids':
-      return <Smile {...props} />;
-    case 'pet':
-      return <PawPrint {...props} />;
-    case 'creche':
-      return <Baby {...props} />;
-    default:
-      return <Sparkles {...props} />;
-  }
-};
+export const AmenityIcon: React.FC<{ iconId: number; name: string }> = ({
+  iconId,
+  name,
+}) => (
+  <img
+    src={`/images/official/amenities/${iconId}.webp`}
+    alt={`${name} icon`}
+    loading="lazy"
+    decoding="async"
+    className="h-9 w-9 object-contain"
+  />
+);

@@ -66,7 +66,9 @@
       "category": "plunge-pool",
       "bedrooms": "3 Bed + Private Plunge Pool",
       "highlight": "Living-to-Pool Deck",
-      "hasPlungePool": true
+      "hasPlungePool": true,
+      "officialImage": "/images/official/floorplan3d/f1.jpg",
+      "officialPreview": "/images/official/floorplan/1.webp"
     },
     {
       "id": "3.5bhk-pool",
@@ -75,7 +77,9 @@
       "category": "plunge-pool",
       "bedrooms": "3.5 Bed + Study + Private Plunge Pool",
       "highlight": "Corner Panorama Suite",
-      "hasPlungePool": true
+      "hasPlungePool": true,
+      "officialImage": "/images/official/floorplan3d/f2.jpg",
+      "officialPreview": "/images/official/floorplan/2.webp"
     },
     {
       "id": "4.5bhk-pool",
@@ -84,7 +88,9 @@
       "category": "plunge-pool",
       "bedrooms": "4.5 Bed + Lounge + Private Plunge Pool",
       "highlight": "Sky Villa Sanctuary",
-      "hasPlungePool": true
+      "hasPlungePool": true,
+      "officialImage": "/images/official/floorplan3d/f3.jpg",
+      "officialPreview": "/images/official/floorplan/3.webp"
     },
     {
       "id": "3bhk-grand",
@@ -93,7 +99,9 @@
       "category": "sundeck",
       "bedrooms": "3 Bed + Expansive Sundeck",
       "highlight": "East-Facing Sunlight",
-      "hasPlungePool": false
+      "hasPlungePool": false,
+      "officialImage": "/images/official/floorplan3d/f4.jpg",
+      "officialPreview": "/images/official/floorplan/grand.webp"
     },
     {
       "id": "3bhk-royal",
@@ -102,7 +110,71 @@
       "category": "sundeck",
       "bedrooms": "3 Bed + Dual Sundeck",
       "highlight": "Cross-Ventilated Layout",
-      "hasPlungePool": false
+      "hasPlungePool": false,
+      "officialImage": "/images/official/floorplan3d/f5.jpg",
+      "officialPreview": "/images/official/floorplan/royal.webp"
+    }
+  ],
+  "officialFloorPlanGallery": [
+    { "id": "f1", "label": "3D Isometric Plan 01", "src": "/images/official/floorplan3d/f1.jpg" },
+    { "id": "f2", "label": "3D Isometric Plan 02", "src": "/images/official/floorplan3d/f2.jpg" },
+    { "id": "f3", "label": "3D Isometric Plan 03", "src": "/images/official/floorplan3d/f3.jpg" },
+    { "id": "f4", "label": "3D Isometric Plan 04", "src": "/images/official/floorplan3d/f4.jpg" },
+    { "id": "f5", "label": "3D Isometric Plan 05", "src": "/images/official/floorplan3d/f5.jpg" },
+    { "id": "f6", "label": "3D Isometric Plan 06", "src": "/images/official/floorplan3d/f6.jpg" },
+    { "id": "f7", "label": "3D Isometric Plan 07", "src": "/images/official/floorplan3d/f7.jpg" },
+    { "id": "f8", "label": "3D Isometric Plan 08", "src": "/images/official/floorplan3d/f8.jpg" }
+  ],
+  "masterPlan": {
+    "image": "/images/official/masterplan/master-plan.jpg",
+    "towersLabel": "Tower 2, 3 and 4 · MAHA RERA Registration No.: PR1261012500289",
+    "note": "Own the Blue is The Gera Code for Gera's Garden in The SKY Phase I. Central Clubhouse + 40+ curated outdoor & indoor wellness zones.",
+    "amenitiesIndex": [
+      "Entry / Exit", "Tree Deck", "Tennis Court", "Cricket Practice", "Stepped Seating",
+      "Party Lawn", "Party Hall", "Lily Pond", "Senior Citizens' Garden", "Pavilion",
+      "Yoga Lawn", "Indoor Yoga Zone", "Children's Indoor Play Area", "Central Lawn", "Lawn",
+      "Library & Work Pods", "Indoor Games", "Jogging Track", "Mobility Gym", "Art Studio",
+      "Hobby Spot", "Detox Garden", "Meditation Zone", "Sensory Garden", "Water Cascade",
+      "Nutrition Café & Lounge", "Kids' Play & Floor Play", "Crèche", "Pickleball Court", "Clubhouse",
+      "Skating Court", "Kids' Play Area", "Hobby Room", "Bamboo Walk", "Open-Air Work Pods",
+      "Dance Studio", "Raised Seating Deck", "Tropical Garden", "Pedestrian & Cycling Track", "Butterfly Garden"
+    ]
+  },
+  "galleryStills": [
+    {
+      "id": "official-hero",
+      "src": "/images/official/hero-web.jpeg",
+      "title": "From The Living Room To Your Private Pool",
+      "caption": "Official Gera's Avive Towers Launch Render — Twilight Private Plunge Pool Residence",
+      "category": "Official Render"
+    },
+    {
+      "id": "official-city",
+      "src": "/images/official/city-banner.jpg",
+      "title": "Gera's Avive Towers — East Kharadi Skyline",
+      "caption": "Official gera.in Architectural Elevation & Integrated Township Panorama",
+      "category": "Official Render"
+    },
+    {
+      "id": "wellness-spa",
+      "src": "/images/wellness-sanctuary.jpg",
+      "title": "Half-Olympic Pool & Yoga Pavilion",
+      "caption": "Travertine stone decks, timber yoga sanctuary & lush tropical greens",
+      "category": "Wellness"
+    },
+    {
+      "id": "official-conf",
+      "src": "/images/official/conf.webp",
+      "title": "Golden-Hour Forest & Horizon View",
+      "caption": "Official Gera's Avive Towers Balcony View Overlooking Lush Canopy",
+      "category": "Official Render"
+    },
+    {
+      "id": "official-about",
+      "src": "/images/official/about.webp",
+      "title": "Gera Developments Architectural Signature",
+      "caption": "Contemporary glass facade & sustainable integrated development",
+      "category": "Official Render"
     }
   ],
   "configurations": [

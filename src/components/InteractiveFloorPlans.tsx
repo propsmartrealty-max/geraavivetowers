@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
-import { Maximize2, ArrowUpRight, Sparkles, Sun, Waves, Eye, Compass } from 'lucide-react';
-import { UNIT_PLANS, UnitPlan } from '../data/aviveData';
+import {
+  Maximize2,
+  ArrowUpRight,
+  Sparkles,
+  Sun,
+  Waves,
+  Eye,
+  Compass,
+  Image as ImageIcon,
+  X,
+} from 'lucide-react';
+import { SITE_CONTENT, UNIT_PLANS, UnitPlan } from '../data/aviveData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface RoomHotspot {
@@ -71,9 +81,10 @@ const getRoomsForPlan = (plan: UnitPlan): RoomHotspot[] => {
       id: 'bed3',
       label: is45 ? 'Suite Bedroom 3 & 4' : is35 ? 'Bedroom 3 + Study' : 'Bedroom 3',
       dimensions: is45 ? "14'0\" × 11'6\"" : "12'0\" × 10'6\"",
-      note: is35 || is45
-        ? 'Flexible wellness study / guest suite with natural daylight'
-        : 'Generous guest / children suite',
+      note:
+        is35 || is45
+          ? 'Flexible wellness study / guest suite with natural daylight'
+          : 'Generous guest / children suite',
       x: 226,
       y: 118,
       w: 88,
@@ -102,12 +113,12 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
   const [activeCategory, setActiveCategory] = useState<'plunge-pool' | 'sundeck'>('plunge-pool');
   const [selectedPlanId, setSelectedPlanId] = useState<string>('3bhk-pool');
   const [activeRoomId, setActiveRoomId] = useState<string>('outdoor');
-  const [viewMode, setViewMode] = useState<'blueprint' | 'zoned'>('zoned');
+  const [viewMode, setViewMode] = useState<'official' | 'zoned' | 'blueprint'>('official');
+  const [zoomSrc, setZoomSrc] = useState<string | null>(null);
   const { ref, isVisible } = useScrollReveal<HTMLElement>();
 
   const filteredPlans = UNIT_PLANS.filter((p) => p.category === activeCategory);
-  const selectedPlan =
-    filteredPlans.find((p) => p.id === selectedPlanId) ?? filteredPlans[0];
+  const selectedPlan = filteredPlans.find((p) => p.id === selectedPlanId) ?? filteredPlans[0];
   const rooms = getRoomsForPlan(selectedPlan);
   const activeRoom = rooms.find((r) => r.id === activeRoomId) ?? rooms[rooms.length - 1];
 
@@ -128,14 +139,14 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
         <div className="flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.26em] text-[#458ea9] uppercase">
             <Maximize2 className="h-3.5 w-3.5" />
-            Interactive Architectural Floor Plans
+            Original 3D Unit Plans &amp; Spatial Flow
           </span>
           <h2 className="font-serif-display mt-2 text-4xl font-semibold text-[#082f42] sm:text-5xl">
-            Unit Plans &amp; Spatial Flow
+            Unit Plans
           </h2>
           <p className="mt-3 max-w-2xl text-sm text-[#082f42]/70">
-            Select a residence typology below and click any room on the architectural plan to
-            inspect dimensions and wellness orientation.
+            Explore the original Gera 3D isometric floor plans, switch to interactive room
+            dimensions, or browse all 8 official unit layouts below.
           </p>
 
           {/* Category Switcher */}
@@ -168,9 +179,7 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
         {/* Unit Selector Cards */}
         <div
           className={`mt-10 grid gap-4 ${
-            filteredPlans.length === 2
-              ? 'mx-auto max-w-3xl md:grid-cols-2'
-              : 'md:grid-cols-3'
+            filteredPlans.length === 2 ? 'mx-auto max-w-3xl md:grid-cols-2' : 'md:grid-cols-3'
           }`}
         >
           {filteredPlans.map((plan) => {
@@ -189,9 +198,7 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`rounded-full px-3 py-1 text-[10px] font-semibold tracking-wider uppercase ${
-                      isSelected
-                        ? 'bg-[#458ea9] text-white'
-                        : 'bg-[#dceef6] text-[#082f42]'
+                      isSelected ? 'bg-[#458ea9] text-white' : 'bg-[#dceef6] text-[#082f42]'
                     }`}
                   >
                     {plan.highlight}
@@ -204,9 +211,7 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
                     {plan.area}
                   </span>
                 </div>
-                <div className="font-serif-display mt-3 text-xl font-semibold">
-                  {plan.title}
-                </div>
+                <div className="font-serif-display mt-3 text-xl font-semibold">{plan.title}</div>
                 <div
                   className={`mt-1 text-xs ${
                     isSelected ? 'text-white/75' : 'text-[#082f42]/65'
@@ -219,9 +224,8 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
           })}
         </div>
 
-        {/* Interactive CAD Floor Plan Viewer */}
+        {/* Floor Plan Viewer */}
         <div className="mt-8 grid items-stretch gap-8 rounded-3xl border border-[#458ea9]/25 bg-white p-5 shadow-xl sm:p-8 lg:grid-cols-12">
-          {/* Left: Interactive Architectural SVG Plan */}
           <div className="lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#082f42]">
@@ -233,11 +237,19 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
               <div className="inline-flex rounded-full border border-[#458ea9]/25 bg-[#f7f9f4] p-1 text-[11px] font-semibold">
                 <button
                   type="button"
+                  onClick={() => setViewMode('official')}
+                  className={`flex items-center gap-1 rounded-full px-3 py-1 transition ${
+                    viewMode === 'official' ? 'bg-[#082f42] text-white' : 'text-[#082f42]/70'
+                  }`}
+                >
+                  <ImageIcon className="h-3 w-3" />
+                  Official 3D Plan
+                </button>
+                <button
+                  type="button"
                   onClick={() => setViewMode('zoned')}
                   className={`flex items-center gap-1 rounded-full px-3 py-1 transition ${
-                    viewMode === 'zoned'
-                      ? 'bg-[#082f42] text-white'
-                      : 'text-[#082f42]/70'
+                    viewMode === 'zoned' ? 'bg-[#082f42] text-white' : 'text-[#082f42]/70'
                   }`}
                 >
                   <Eye className="h-3 w-3" />
@@ -247,9 +259,7 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
                   type="button"
                   onClick={() => setViewMode('blueprint')}
                   className={`rounded-full px-3 py-1 transition ${
-                    viewMode === 'blueprint'
-                      ? 'bg-[#458ea9] text-white'
-                      : 'text-[#082f42]/70'
+                    viewMode === 'blueprint' ? 'bg-[#458ea9] text-white' : 'text-[#082f42]/70'
                   }`}
                 >
                   CAD Blueprint
@@ -257,139 +267,110 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
               </div>
             </div>
 
-            <div
-              className={`relative overflow-hidden rounded-2xl border p-4 transition-colors duration-300 ${
-                viewMode === 'blueprint'
-                  ? 'border-[#458ea9]/50 bg-[#062433]'
-                  : 'border-[#458ea9]/25 bg-[#eef5f8]'
-              }`}
-            >
-              <svg
-                viewBox="0 0 420 240"
-                className="h-auto w-full select-none"
-                role="img"
-                aria-label={`Architectural floor plan for ${selectedPlan.title}`}
-              >
-                {/* Outer structural wall */}
-                <rect
-                  x="16"
-                  y="16"
-                  width="388"
-                  height="208"
-                  rx="6"
-                  fill={viewMode === 'blueprint' ? '#082f42' : '#ffffff'}
-                  stroke={viewMode === 'blueprint' ? '#7ac4dc' : '#082f42'}
-                  strokeWidth="3"
+            {viewMode === 'official' ? (
+              <div className="group relative overflow-hidden rounded-2xl border border-[#458ea9]/25 bg-[#f7f9f4]">
+                <img
+                  src={selectedPlan.officialImage}
+                  alt={`Official 3D Floor Plan for ${selectedPlan.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-contain bg-white transition duration-500 group-hover:scale-[1.02]"
                 />
+                <button
+                  type="button"
+                  onClick={() => setZoomSrc(selectedPlan.officialImage)}
+                  className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 rounded-full bg-[#082f42]/90 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-sm transition hover:bg-[#458ea9]"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" />
+                  Zoom 3D Plan
+                </button>
+              </div>
+            ) : (
+              <div
+                className={`relative overflow-hidden rounded-2xl border p-4 transition-colors duration-300 ${
+                  viewMode === 'blueprint'
+                    ? 'border-[#458ea9]/50 bg-[#062433]'
+                    : 'border-[#458ea9]/25 bg-[#eef5f8]'
+                }`}
+              >
+                <svg
+                  viewBox="0 0 420 240"
+                  className="h-auto w-full select-none"
+                  role="img"
+                  aria-label={`Architectural floor plan for ${selectedPlan.title}`}
+                >
+                  <rect
+                    x="16"
+                    y="16"
+                    width="388"
+                    height="208"
+                    rx="6"
+                    fill={viewMode === 'blueprint' ? '#082f42' : '#ffffff'}
+                    stroke={viewMode === 'blueprint' ? '#7ac4dc' : '#082f42'}
+                    strokeWidth="3"
+                  />
+                  {rooms.map((room) => {
+                    const isActive = room.id === activeRoomId;
+                    const fillColor =
+                      viewMode === 'blueprint'
+                        ? isActive
+                          ? '#175775'
+                          : '#0c3b52'
+                        : room.fill;
 
-                {rooms.map((room) => {
-                  const isActive = room.id === activeRoomId;
-                  const fillColor =
-                    viewMode === 'blueprint'
-                      ? isActive
-                        ? '#175775'
-                        : '#0c3b52'
-                      : room.fill;
-
-                  return (
-                    <g
-                      key={room.id}
-                      onClick={() => setActiveRoomId(room.id)}
-                      onMouseEnter={() => setActiveRoomId(room.id)}
-                      className="cursor-pointer transition-all"
-                    >
-                      <rect
-                        x={room.x}
-                        y={room.y}
-                        width={room.w}
-                        height={room.h}
-                        rx="3"
-                        fill={fillColor}
-                        stroke={
-                          isActive
-                            ? '#458ea9'
-                            : viewMode === 'blueprint'
-                            ? '#458ea9'
-                            : '#082f42'
-                        }
-                        strokeWidth={isActive ? '2.5' : '1'}
-                        strokeOpacity={isActive ? '1' : '0.45'}
-                      />
-
-                      {/* Water ripples inside plunge pool */}
-                      {room.id === 'outdoor' && selectedPlan.hasPlungePool && (
-                        <g opacity="0.85">
-                          <rect
-                            x={room.x + 10}
-                            y={room.y + 18}
-                            width={room.w - 20}
-                            height={room.h - 46}
-                            rx="5"
-                            fill="#458ea9"
-                            fillOpacity={viewMode === 'blueprint' ? '0.65' : '0.82'}
-                          />
-                          <path
-                            d={`M${room.x + 18} ${room.y + 52} Q${room.x + 37} ${
-                              room.y + 44
-                            } ${room.x + 56} ${room.y + 52}`}
-                            stroke="#ffffff"
-                            strokeWidth="1.5"
-                            fill="none"
-                          />
-                          <path
-                            d={`M${room.x + 18} ${room.y + 88} Q${room.x + 37} ${
-                              room.y + 80
-                            } ${room.x + 56} ${room.y + 88}`}
-                            stroke="#ffffff"
-                            strokeWidth="1.5"
-                            fill="none"
-                          />
-                          <path
-                            d={`M${room.x + 18} ${room.y + 124} Q${room.x + 37} ${
-                              room.y + 116
-                            } ${room.x + 56} ${room.y + 124}`}
-                            stroke="#ffffff"
-                            strokeWidth="1.5"
-                            fill="none"
-                          />
-                        </g>
-                      )}
-
-                      {/* Room label */}
-                      <text
-                        x={room.x + room.w / 2}
-                        y={room.y + room.h / 2 - 4}
-                        textAnchor="middle"
-                        fill={
-                          viewMode === 'blueprint'
-                            ? '#ffffff'
-                            : room.id === 'outdoor' && selectedPlan.hasPlungePool
-                            ? '#041822'
-                            : '#082f42'
-                        }
-                        fontSize="7.5"
-                        fontWeight="700"
+                    return (
+                      <g
+                        key={room.id}
+                        onClick={() => setActiveRoomId(room.id)}
+                        onMouseEnter={() => setActiveRoomId(room.id)}
+                        className="cursor-pointer transition-all"
                       >
-                        {room.label.split('&')[0].trim()}
-                      </text>
-                      <text
-                        x={room.x + room.w / 2}
-                        y={room.y + room.h / 2 + 8}
-                        textAnchor="middle"
-                        fill={viewMode === 'blueprint' ? '#7ac4dc' : '#458ea9'}
-                        fontSize="6.8"
-                        fontWeight="600"
-                      >
-                        {room.dimensions}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+                        <rect
+                          x={room.x}
+                          y={room.y}
+                          width={room.w}
+                          height={room.h}
+                          rx="3"
+                          fill={fillColor}
+                          stroke={
+                            isActive
+                              ? '#458ea9'
+                              : viewMode === 'blueprint'
+                              ? '#458ea9'
+                              : '#082f42'
+                          }
+                          strokeWidth={isActive ? '2.5' : '1'}
+                          strokeOpacity={isActive ? '1' : '0.45'}
+                        />
+                        <text
+                          x={room.x + room.w / 2}
+                          y={room.y + room.h / 2 - 4}
+                          textAnchor="middle"
+                          fill={viewMode === 'blueprint' ? '#ffffff' : '#082f42'}
+                          fontSize="7.5"
+                          fontWeight="700"
+                        >
+                          {room.label.split('&')[0].trim()}
+                        </text>
+                        <text
+                          x={room.x + room.w / 2}
+                          y={room.y + room.h / 2 + 8}
+                          textAnchor="middle"
+                          fill={viewMode === 'blueprint' ? '#7ac4dc' : '#458ea9'}
+                          fontSize="6.8"
+                          fontWeight="600"
+                        >
+                          {room.dimensions}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+            )}
           </div>
 
-          {/* Right: Selected Room Details & Download CTA */}
+          {/* Right: Selected Space Inspector */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-[#dceef6] px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#082f42] uppercase">
@@ -409,11 +390,8 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
                 {activeRoom.dimensions}
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-[#082f42]/80">
-                {activeRoom.note}
-              </p>
+              <p className="mt-4 text-sm leading-relaxed text-[#082f42]/80">{activeRoom.note}</p>
 
-              {/* Quick Room Chips */}
               <div className="mt-6">
                 <div className="mb-2 text-[11px] font-semibold tracking-wider text-[#082f42]/55 uppercase">
                   Inspect Rooms
@@ -440,9 +418,7 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
             <div className="mt-8 border-t border-[#458ea9]/15 pt-5">
               <button
                 type="button"
-                onClick={() =>
-                  onEnquire(`Download Architectural Plan — ${selectedPlan.title}`)
-                }
+                onClick={() => onEnquire(`Download Architectural Plan — ${selectedPlan.title}`)}
                 className="btn-shimmer flex w-full items-center justify-center gap-2 rounded-full bg-[#458ea9] py-3.5 text-xs font-semibold tracking-wider text-white uppercase shadow-lg shadow-[#458ea9]/25 transition hover:bg-[#082f42]"
               >
                 <Sparkles className="h-4 w-4" />
@@ -452,7 +428,65 @@ export const InteractiveFloorPlans: React.FC<{ onEnquire: (title: string) => voi
             </div>
           </div>
         </div>
+
+        {/* All 8 Official 3D Floor Plans Strip */}
+        <div className="mt-10">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-xs font-semibold tracking-[0.22em] text-[#458ea9] uppercase">
+              All 8 Official 3D Floor Plan Renders (gera.in)
+            </h3>
+            <span className="text-xs text-[#082f42]/60">Click any plan to enlarge</span>
+          </div>
+          <div className="no-scrollbar flex gap-4 overflow-x-auto pb-2">
+            {SITE_CONTENT.officialFloorPlanGallery.map((fp) => (
+              <button
+                key={fp.id}
+                type="button"
+                onClick={() => setZoomSrc(fp.src)}
+                className="group relative w-56 shrink-0 overflow-hidden rounded-2xl border border-[#458ea9]/20 bg-white p-2 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              >
+                <img
+                  src={fp.src}
+                  alt={fp.label}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-video w-full rounded-xl object-cover"
+                />
+                <div className="mt-2 px-1 text-xs font-semibold text-[#082f42]">{fp.label}</div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {/* Floor Plan Zoom Modal */}
+      {zoomSrc && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041822]/92 p-4 backdrop-blur-md"
+          onClick={() => setZoomSrc(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <button
+            type="button"
+            onClick={() => setZoomSrc(null)}
+            aria-label="Close floor plan zoom"
+            className="absolute top-5 right-5 rounded-full bg-white/10 p-2.5 text-white transition hover:bg-[#458ea9]"
+          >
+            <X className="h-6 w-6" />
+          </button>
+          <div
+            className="max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src={zoomSrc}
+              alt="Official Gera's Avive Towers 3D Floor Plan Full View"
+              className="max-h-[85vh] w-auto object-contain"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 };
