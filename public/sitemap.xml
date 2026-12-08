@@ -20,4 +20,52 @@
       <image:title>Gera’s Avive Towers Official Master Plan East Kharadi</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/overview</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/master-layout</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/floor-plans</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/amenities</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/gallery</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/location-east-kharadi</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/pune-ecosystem</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://gerasavivetowers.in/gera-avive-towers-east-kharadi/contact</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

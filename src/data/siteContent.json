@@ -24,14 +24,14 @@
     "disclaimer": "The content presented on this website is solely for informational purposes and does not constitute a service offer. Prices mentioned here are subject to change without prior notification, and the availability of the listed properties is not assured. Images showcased are illustrative and may not precisely represent the actual properties."
   },
   "navigation": [
-    { "id": "secoverview", "label": "Overview", "href": "#secoverview" },
-    { "id": "master-layout", "label": "Masterplan", "href": "#master-layout" },
-    { "id": "Configuration", "label": "Unit Plans", "href": "#Configuration" },
-    { "id": "secamenities", "label": "Amenities", "href": "#secamenities" },
-    { "id": "secgallery", "label": "Gallery", "href": "#secgallery" },
-    { "id": "seclocation", "label": "Location", "href": "#seclocation" },
-    { "id": "about", "label": "About Us", "href": "#about" },
-    { "id": "seccontactus", "label": "Contact Us", "href": "#seccontactus" }
+    { "id": "secoverview", "label": "Overview", "href": "/gera-avive-towers-east-kharadi/overview" },
+    { "id": "master-layout", "label": "Masterplan", "href": "/gera-avive-towers-east-kharadi/master-layout" },
+    { "id": "Configuration", "label": "Unit Plans", "href": "/gera-avive-towers-east-kharadi/floor-plans" },
+    { "id": "secamenities", "label": "Amenities", "href": "/gera-avive-towers-east-kharadi/amenities" },
+    { "id": "secgallery", "label": "Gallery", "href": "/gera-avive-towers-east-kharadi/gallery" },
+    { "id": "seclocation", "label": "Location", "href": "/gera-avive-towers-east-kharadi/location-east-kharadi" },
+    { "id": "gera-pune-ecosystem", "label": "Pune Ecosystem", "href": "/gera-avive-towers-east-kharadi/pune-ecosystem" },
+    { "id": "seccontactus", "label": "Contact Us", "href": "/gera-avive-towers-east-kharadi/contact" }
   ],
   "hero": {
     "kicker": "India's 1st WellnessCentric Homes™",

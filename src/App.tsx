@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Menu,
   X,
@@ -159,6 +159,34 @@ export function App() {
     }
   };
 
+  const navigateToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    path: string
+  ) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
+    if (sectionId === 'top') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    const match = NAV_LINKS.find(
+      (link) => link.href === window.location.pathname
+    );
+    if (match) {
+      window.setTimeout(() => {
+        document.getElementById(match.id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f7f9f4] text-[#082f42]">
       {/* Scroll-Linked Progress Bar */}
@@ -174,7 +202,12 @@ export function App() {
       ========================================================= */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-black/92 text-white backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#top" className="shrink-0" aria-label="Gera's Avive Towers Home">
+          <a
+            href="/"
+            onClick={(e) => navigateToSection(e, 'top', '/')}
+            className="shrink-0"
+            aria-label="Gera's Avive Towers Home"
+          >
             <AviveCrestLogo light />
           </a>
 
@@ -196,6 +229,7 @@ export function App() {
                 <a
                   key={link.href}
                   href={link.href}
+                  onClick={(e) => navigateToSection(e, link.id, link.href)}
                   className={`rounded-full px-3 py-1.5 text-[11px] font-semibold tracking-wider uppercase transition duration-200 ${
                     isActive
                       ? 'bg-[#458ea9]/25 text-[#7ac4dc]'
@@ -236,7 +270,7 @@ export function App() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => navigateToSection(e, link.id, link.href)}
                   className="text-sm font-medium tracking-wide text-white/85 uppercase transition hover:text-[#7ac4dc]"
                 >
                   {link.label}
