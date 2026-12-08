@@ -43,3 +43,4 @@ Disallow: /_redirects
 
 Sitemap: https://gerasavivetowers.in/sitemap.xml
 Sitemap: https://gerasavivetowers.in/image-sitemap.xml
+Sitemap: https://gerasavivetowers.in/google-shopping-feed.xml
