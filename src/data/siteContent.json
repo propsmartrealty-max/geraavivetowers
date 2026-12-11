@@ -408,5 +408,75 @@
       "q": "How can I book a site visit, request the cost sheet, or download the Gera Avive Towers brochure?",
       "a": "You can use the Download Brochure or Enquire Now buttons on this page to request the official floor plans, unit-wise price sheet, payment schedule, and priority site visit booking."
     }
-  ]
+  ],
+  "aviveContentPlan": {
+    "kicker": "East Kharadi Buyer & Investment Guide",
+    "heading": "Why Gera’s Avive Towers, East Kharadi Leads Pune’s Luxury Wellness Segment",
+    "intro": "Positioned in Sector R-22 of East Kharadi within a 100+ acre integrated township, Gera’s Avive Towers pairs India’s 1st WellnessCentric™ architecture with direct proximity to Pune’s fastest-growing IT & commercial employment corridor.",
+    "pillars": [
+      {
+        "title": "Living-to-Pool WellnessCentric™ Design",
+        "description": "Select 3, 3.5 & 4.5 BHK residences feature private infinity plunge pools integrated directly with the living room, complemented by acoustic glazing, cross-ventilation, and 40+ masterplan wellness zones including a Yoga Spa, Pilates studio, Detox Garden, and Half-Olympic Pool."
+      },
+      {
+        "title": "East Kharadi IT & Rental Growth Axis",
+        "description": "Situated 1 km from Ascendas IT Park, 1.6 km from Gera Commerzone, and 2.8 km from EON IT Park & World Trade Center Pune, East Kharadi offers sustained capital appreciation and strong corporate rental yields for 3–4.5 BHK luxury residences."
+      },
+      {
+        "title": "MahaRERA Transparency & 50+ Year Legacy",
+        "description": "Registered under MahaRERA No. PR1261012500289 (Tower 2, 3 & 4), backed by Gera Developments’ 50+ year track record across 64+ residential and commercial landmarks in Pune, Goa, Bengaluru, and San Francisco."
+      }
+    ],
+    "comparisonRows": [
+      {
+        "typology": "3 BHK Grand Sundeck",
+        "area": "1,062 Sq.Ft.",
+        "outdoor": "Expansive Sunlit Sundeck",
+        "idealFor": "Young Families & IT Leaders",
+        "priceBand": "From ₹1.36 Cr* (All Incl.)"
+      },
+      {
+        "typology": "3 BHK Royal Sundeck",
+        "area": "1,264 Sq.Ft.",
+        "outdoor": "Dual Cross-Ventilated Sundecks",
+        "idealFor": "Upgrading Kharadi Homeowners",
+        "priceBand": "Check Royal Cost Sheet"
+      },
+      {
+        "typology": "3 BHK Private Plunge Pool",
+        "area": "1,369 Sq.Ft.",
+        "outdoor": "Private Infinity Plunge Pool",
+        "idealFor": "Wellness-First Luxury Buyers",
+        "priceBand": "Check Plunge Pool Price"
+      },
+      {
+        "typology": "3.5 BHK Private Plunge Pool",
+        "area": "1,677 Sq.Ft.",
+        "outdoor": "Corner Deck + Private Plunge Pool",
+        "idealFor": "Hybrid Execs (3 Bed + Study)",
+        "priceBand": "Check 3.5 BHK Price"
+      },
+      {
+        "typology": "4.5 BHK Private Plunge Pool",
+        "area": "2,223 Sq.Ft.",
+        "outdoor": "Sky Villa Deck + Plunge Pool",
+        "idealFor": "Multi-Generational Luxury Suites",
+        "priceBand": "Up to ₹3.01 Cr* (All Incl.)"
+      }
+    ],
+    "socialInfra": [
+      {
+        "category": "IT & Business Parks",
+        "places": ["Ascendas IT Park (1 KM)", "Gera Commerzone (1.6 KM)", "EON IT Park & WTC (2.8 KM)"]
+      },
+      {
+        "category": "Transit & Aviation",
+        "places": ["Pune–Ahmadnagar Hwy (1.9 KM)", "Chandan Nagar (4.9 KM)", "Pune International Airport (9.5 KM)"]
+      },
+      {
+        "category": "East Pune Connectivity",
+        "places": ["Viman Nagar & Phoenix Marketcity", "Keshav Nagar & Magarpatta", "Wagholi & Pune Railway Station (13.5 KM)"]
+      }
+    ]
+  }
 }

@@ -42,6 +42,7 @@ import { MasterLayoutSection } from './components/MasterLayoutSection';
 import { InteractiveFloorPlans } from './components/InteractiveFloorPlans';
 import { GallerySection } from './components/GallerySection';
 import { GeraPuneEcosystem } from './components/GeraPuneEcosystem';
+import { AviveKharadiGuide } from './components/AviveKharadiGuide';
 import { FaqSection } from './components/FaqSection';
 import { EnquiryModal } from './components/EnquiryModal';
 import { AnimatedCounter } from './components/AnimatedCounter';
@@ -897,8 +898,10 @@ export function App() {
       </section>
 
       {/* =========================================================
-          10. ABOUT US (#about) & GERA PUNE ECOSYSTEM
+          10. EAST KHARADI GUIDE, GERA PUNE ECOSYSTEM & ABOUT US
       ========================================================= */}
+      <AviveKharadiGuide onEnquire={openModal} />
+
       <GeraPuneEcosystem onEnquire={openModal} />
 
       <section
